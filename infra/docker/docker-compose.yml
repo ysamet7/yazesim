@@ -57,7 +57,7 @@ services:
     # Local EVM chain (31337) for the test NoR token. Same Foundry release as
     # toolchain.json and CI; Cancun hardfork like Avalanche C-Chain. State
     # persists across restarts so the chain stays consistent with the database.
-    image: ghcr.io/foundry-rs/foundry:v1.8.5@sha256:32c8ea9ef052a440cb1620175987a3f49eff8b068a0c6a3d09ebf7f5f9a0e043
+    image: ghcr.io/foundry-rs/foundry:v1.10.1@sha256:477ed6a2574fcec250633915433201994a92dc7476697cda02adf684d9b42092
     restart: unless-stopped
     entrypoint: [anvil]
     command:
