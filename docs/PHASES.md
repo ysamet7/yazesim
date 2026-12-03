@@ -6,6 +6,7 @@ Yeni oturum buradan devam eder. Her adımın (commit'in) sonunda güncellenir. A
 
 - **Faz:** 0 — İskelet **tamam** (PR #1 `main`'e birleştirildi, 2026-11-17, birleştirme commit'i `3842432`; GitHub CI 4/4 yeşil).
 - **Depo:** https://github.com/ysamet7/yazesim (herkese açık). Yeni iş her zaman `main`'den açılan bir dalda ve PR ile.
+- **Birleştirmeler (2026-12-03, Yusuf'un onayıyla, bu sırayla):** #19 bağımlılık güvenlik düzeltmesi → #8 NoR Cüzdanı kararı (ADR-014) → #18 Dijital İkiz kararı (ADR-015, NoR Cüzdanı'yla uyumlu hâle getirildi). #9, #19 ile kapsandığı için kapatıldı.
 - **Sıradaki adım:** Faz 1 (tasarım yönü seçimi gelince ADR olarak yazılır, `docs/plans/faz-1.md` hazırlanır) ve Faz 2 (hesap ve giriş) planı. İkisi paralel yürüyebilir. Faz 2 planı `docs/plans/yazesim-v1.md` §10.1'deki NoR Cüzdanı gerekliliklerinden başlar.
 - **NoR Cüzdanı (ADR-014, 2026-11-25, PR #8):** Giriş ve NoR yükleme yalnız NoR Cüzdanı ile; e-postayla giriş ve gömülü cüzdan kalktı (Yusuf seçti). Kasaya gelen her NoR aktarımı gönderen adrese yazılır; hesabı olmayan adresin NoR'u ilk girişte yazılır. NoR Cüzdanı Fuji'yi desteklemez: onunla deneme yerel zincirde, Fuji denemesi başka cüzdanla. Bağlantı paketi (`nor-cuzdan-connect` 0.1.0) ve README'si Faz 2'de sürüm numaralı kopya olarak girer; NoR Cüzdanı'nın başka iç ayrıntısı bu depoya yazılmaz.
 - **NoR Cüzdanı'na iletilecek (Yusuf aracılığıyla, belli olunca):** canlı kasa adresi, YazeSim'in tam kökenleri (`https://`, yol yok), varsa en az yükleme tutarı.

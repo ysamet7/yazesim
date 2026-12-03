@@ -11,6 +11,7 @@ Bir oturumda öğrenilen ve sonraki oturumların yeniden keşfetmemesi gereken �
 ## Paralel oturumlar
 
 - Faz 1 tasarım oturumu aynı klasörde çalışabilir ve yalnız `docs/design/` altına yazar. Commit'lerde `git add -A` kullanılmaz; dosyalar adıyla eklenir.
+- Paralel oturumlar aynı ADR numarasını alabilir (2026-12-03'te #8 ve #18 ikisi de ADR-014 yazmıştı). Yeni ADR yazmadan önce açık PR'lara bak: `gh pr list`, sonra `git show origin/<dal>:docs/DECISIONS.md | grep "^### ADR"`. Oturuma başlarken de birleşmemiş PR'lar `docs/PHASES.md`'yi eskitmiş olabilir.
 
 ## Dersler
 
