@@ -25,4 +25,5 @@ Bir oturumda öğrenilen ve sonraki oturumların yeniden keşfetmemesi gereken �
 - macOS git `core.ignorecase=true`: yol kontrolleri büyük/küçük harf duyarsız olmalı (`External/` = `external/`).
 - Yapay zekâ anahtarı kök `.env`'de (`AI_API_KEY`, ADR-013). Dosya okunmaz; test betiği anahtarı dosyadan alır ve çıktıdan siler, yalnız uzunluğunu yazar. KragaBridge'de `/v1/responses` 404 verir; `/v1/chat/completions` ve `/v1/messages` akarak çalışır.
 - `ANTHROPIC_BASE_URL` gibi sağlayıcı adres değişkenleri Claude Code'un çalıştığı kabukta asla ayarlanmaz: Claude Code da bunları okur ve kendi isteklerini oraya yollar. Bu ayarlar yalnız uygulamanın `.env` dosyasına girer.
+- CI'daki bağımlılık taraması, koda dokunulmasa da yeni yayımlanan açıklar yüzünden kırmızıya dönebilir (her PR'ı engeller). Önce üst paketi güncelle; üst paket açıklı sürümü sabitliyorsa `pnpm-workspace.yaml` → `overrides` ile 24 saatten eski yamalı sürüme zorla, gerekçesini ve "üst paket düzeltince kaldır" notunu yaz.
 - Veritabanı: uygulama `yazesim_app` ile bağlanır; yeni tabloyu migrasyonda `yazesim_app_rw`'ye GRANT etmeyi unutma (yalnız eklenen tabloda SELECT, INSERT).
