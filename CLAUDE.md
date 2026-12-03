@@ -12,11 +12,12 @@ Kullanıcının harcadığı her yapay zekâ kullanım birimi (servisin "token" 
 
 ### Ürünün omurgası: rol kataloğu
 
-Kullanıcı ihtiyacına göre bir **rol** seçer ve onunla sohbet eder. Roller üç ana bölümde, kategorilere ayrılmış durur:
+Kullanıcı ihtiyacına göre bir **rol** seçer ve onunla sohbet eder. Roller dört ana bölümde, kategorilere ayrılmış durur:
 
 1. **Uzmanlar (mesleğe göre):** Ev ve Yapı (ör. elektrik tesisatı, sıhhi tesisat), Hukuk, Sağlık, Para ve İş, Teknoloji, Araç, Tarım, Eğitim, Kariyer… Kullanıcı sorununu yazar veya kategoriden seçer; doğru uzman rolüne ulaşır.
 2. **Edebiyat:** Türk ve dünya edebiyatının önde gelen isimleri. Sohbet, birlikte yazma, metni değerlendirme, eser üzerine konuşma.
 3. **Simülasyonlar:** Gerçek hayat provaları ve kurgu evrenler (ör. iş mülakatı, pazarlık, zor konuşma, dil pratiği, tarihî olay canlandırma).
+4. **Dijital İkizler (ADR-014, Habib bey 2026-12-03):** Kullanıcı 10 AVAX değerinde NoR ödeyerek kendi ikizini kurar; başkaları onunla konuştukça ödenen NoR'dan komisyon (%10–%20) kazanır ve kazancını kendi cüzdanına çeker.
 
 Rol tanımları koddan ayrı, sürümlü veridir: her rolün kategorisi, talimatı, token bütçesi, güvenlik sınıfı, test seti ve sürüm geçmişi olur. Kapsam ayrıntısı (hangi roller, kimler) kararlarla ve planla netleşir.
 
@@ -41,7 +42,7 @@ Rol tanımları koddan ayrı, sürümlü veridir: her rolün kategorisi, talimat
 
 Adım adım ilerleme **`docs/PHASES.md`** dosyasındadır: her commit'ten sonra güncellenir, yeni oturum oradaki "Şu an" bölümünden devam eder. Oturumlarda öğrenilen pratik dersler `docs/runbooks/AGENT-NOTES.md`'de.
 
-Özet (2026-11-16): İnceleme, kararlar (`docs/DECISIONS.md` ADR-001…012) ve v1 planı (`docs/plans/yazesim-v1.md`) tamam. Faz 0 (iskelet) tamam ve `main`'de (PR #1). Faz 1 tasarım tuvali ayrı oturumda hazırlanıyor. Yapay zekâ anahtarı şimdilik KragaBridge aracı servisinden (ADR-013). Bekleyenler: Habib bey'in ADR-008 ve ADR-010 onayı; hukukçu soruları H1–H7 (`docs/DECISIONS.md` sonunda). Önceki denemenin inceleme raporu `external/inceleme-raporu.md` (git dışı).
+Özet (2026-11-16): İnceleme, kararlar (`docs/DECISIONS.md` ADR-001…012) ve v1 planı (`docs/plans/yazesim-v1.md`) tamam. Faz 0 (iskelet) tamam ve `main`'de (PR #1). Faz 1 tasarım tuvali ayrı oturumda hazırlanıyor. Yapay zekâ anahtarı şimdilik KragaBridge aracı servisinden (ADR-013). Dijital İkiz özelliği plana Faz 8 olarak girdi (ADR-014, 2026-12-03). Bekleyenler: Habib bey'in ADR-008 ve ADR-010 onayı; hukukçu soruları H1–H7 (`docs/DECISIONS.md` sonunda). Önceki denemenin inceleme raporu `external/inceleme-raporu.md` (git dışı).
 
 ## Altın kurallar (asla ihlal etme)
 
@@ -58,6 +59,7 @@ Adım adım ilerleme **`docs/PHASES.md`** dosyasındadır: her commit'ten sonra 
 11. **Kendini geliştirme sistemi insan onayı olmadan** rol talimatlarını, güvenlik kurallarını, fiyatları veya kodu değiştirmez; önerir, test eder, onaylanırsa kademeli yayınlar, kötüleşirse geri alır (ADR-003).
 12. **Roller ve gerçek kişiler (ADR-001, ADR-002):** Kutsal varlıklar, peygamberler, kutsal kitaplar ve mekânlar adına birinci şahısla konuşan rol yok; yaşayan siyasetçi rolü yok; yaşayan gerçek kişi yalnız yazılı izniyle. Edebiyat rollerinde eser alıntısı yalnız telifi bitmiş eserlerden. Rol, kullanıcı açıkça sorarsa yapay zekâ olduğunu söyler; bu bilgi her yanıtta değil, rol sayfasında ve kullanım koşullarında yer alır.
 13. **Yaş:** İlk sürüm 18+ (ADR-011). 18 yaş altına yönelik özellik, servis şartları ve veli onayı akışı netleşmeden eklenmez.
+14. **İkiz kazancı (ADR-014):** Komisyon yalnız gerçekten ödenmiş NoR'dan doğar (kredi partisinin kilitli kuruyla); hediye krediden, sahibin kendi sohbetinden ve ücretlenmeyen çağrıdan doğmaz. Kasa toplanan NoR'dan fazlasını ödemez. Kazanç defteri yalnız eklenerek yazılır, bakiye eksiye düşmez. Çekimi sunucu değil, kasayı yöneten kişi gönderir; kasa anahtarı hiçbir sunucuda durmaz.
 
 ## Token verimliliği (her yapay zekâ özelliğinde uygulanır)
 

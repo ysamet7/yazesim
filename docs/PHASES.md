@@ -10,6 +10,7 @@ Yeni oturum buradan devam eder. Her adımın (commit'in) sonunda güncellenir. A
 - **Yapay zekâ anahtarı:** Geldi ve test edildi (2026-11-17, ADR-013): KragaBridge aracı servisi, yalnız Gemini modelleri, ilk kelime 4–21 sn. Anahtar şimdilik kök `.env`'de (`AI_API_KEY`); Faz 4'te uyarlayıcı yazılınca `apps/api/.env`'e taşınır.
 - **Bekleyen (Yusuf):** Faz 1 tasarım yönü seçimi (Habib bey için sunum hazır, tasarım oturumunda).
 - **GitHub ayarları:** gizli bilgi taraması ve itme koruması, özel güvenlik bildirimi, Dependabot uyarıları açık. `main` korumalı: yalnız PR ile, 4 CI işi yeşil olmadan birleştirilemez, zorla itme ve silme kapalı, yöneticiye de uygulanır. Commit'ler GitHub'ın gizli (noreply) e-postasıyla.
+- **Dijital İkiz (2026-12-03):** Habib bey'in isteğiyle plana girdi (ADR-014, plan §2.5, §5.6). Faz 8 olarak eklendi; eski Faz 8 ve 9 artık 9 ve 10. Temeli önceki fazlarda atılır: Faz 3 kredi partileri, Faz 4 rolün sahibi alanı.
 - **Paralel:** Faz 1 tasarım tuvali ayrı oturumda (yalnız `docs/design/` altına yazar; o dosyalar bu oturumun commit'lerine eklenmez).
 
 ## Faz 0 — İskelet · `docs/plans/faz-0.md`
@@ -48,5 +49,6 @@ Notlar:
 | 5 | NoR yükleme | Bekliyor |
 | 6 | Yönetim ve güvenlik | Bekliyor |
 | 7 | Kendini geliştirme | Bekliyor |
-| 8 | Katalog ve cila | Bekliyor |
-| 9 | Canlıya hazırlık | Bekliyor |
+| 8 | Dijital İkiz (ADR-014) | Bekliyor |
+| 9 | Katalog ve cila | Bekliyor |
+| 10 | Canlıya hazırlık | Bekliyor |
