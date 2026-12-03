@@ -71,7 +71,7 @@ Karar:
 - Kullanıcı cüzdanından YazeSim kasa adresine NoR gönderir (tek işlem). Gönderen cüzdan imzayla hesaba bağlı olduğu için zincir izleyici yüklemeyi otomatik tanır ve yeterli onaydan sonra krediyi yazar. Yeni akıllı kontrat yazılmaz.
 - Hesaba bağlı olmayan bir cüzdandan gelen yükleme bekletilir; kullanıcı o cüzdanı imzayla hesabına bağlayınca kredisi yazılır.
 - NoRiba'nın cüzdanından da aynı yolla yüklenir (ADR-004).
-- Kredi NoR'a geri çevrilmez (iade yok); tüketici mevzuatına uygunluğu hukukçuya sorulur.
+- Kredi NoR'a geri çevrilmez (iade yok); tüketici mevzuatına uygunluğu hukukçuya sorulur. (ADR-015: dijital ikiz kazancı krediden ayrı bir NoR bakiyesidir ve sahibinin cüzdanına çekilir; kredinin kendisi yine NoR'a çevrilmez.)
 - Geliştirmede yerel zincirde (Anvil) sahte NoR, staging'de Fuji'deki test NoR kullanılır; ana ağ kasa adresi ve izleyici ancak açık onayla açılır (CLAUDE.md altın kural 5).
 Gerekçe: NoR'da `permit` olmadığından kontratla yatırma iki işlem ister; doğrudan gönderim tek işlem, kontrat denetimi gerekmez; iade olmaması emanetçi sayılma riskini azaltır.
 Alternatifler: yatırma kontratı (iki işlem, denetim, emanet riski); her mesajda zincir işlemi (yavaş ve ücretli).
@@ -122,7 +122,7 @@ Karar:
   - Kullanım koşullarında sorumluluk maddesi bulunur (metni hukukçu yazar, H7).
 - **Rol kalitesi:** Her uzman rolü bir "rol kartı" şartnamesine göre yazılır: kim olduğu ve kaç yıllık deneyimi, uzmanlık derinliği, Türkiye bağlamı (yürürlükteki mevzuat, yönetmelik ve standartlar, piyasa koşulları, kurumlar), yanıt yapısı (önce doğrudan cevap, sonra adımlar, gerekirse rakam ve kaynak), gerektiğinde ve yalnız gerektiğinde netleştirme sorusu, üslup. Rol talimatı bütçesi 2.000 token'a çıkar (sabit önek önbellekten indirimli faturalandığı için maliyet farkı küçüktür).
 - Her rolün test setinde güvenlik senaryoları yerine **doğruluk, somutluk ve uzmanlık derinliği** senaryoları ağırlıklıdır; "gereksiz uyarı ve kaçamak" ayrıca puan kaybettirir.
-- Hukuk rolleri için mevzuat metinleri (kanun ve yönetmelikler serbest kullanılabilir, FSEK m.31) bilgi tabanı olarak eklenir; böylece rol güncel madde numarasıyla konuşur (Faz 8).
+- Hukuk rolleri için mevzuat metinleri (kanun ve yönetmelikler serbest kullanılabilir, FSEK m.31) bilgi tabanı olarak eklenir; böylece rol güncel madde numarasıyla konuşur (Faz 9).
 - Öneri: Her kategoriden birkaç rolün yanıt örnekleri yayından önce gerçek bir meslek sahibine (usta, avukat, hekim) okutulur.
 Gerekçe: Yusuf'un kararı; kısıtlanmış yanıt ürünün değerini düşürür, model bu bilgileri zaten verebilmektedir.
 Alternatifler: önceki plan (yüksek riskli alan sınırları, uyarılar); hukukçu görüşüne kadar sınırları korumak.
@@ -141,7 +141,7 @@ Alternatifler: doğrudan Google Gemini anahtarı (daha hızlı olması beklenir,
 Etkilenen: ADR-005 (ilk uyarlayıcı ve anahtar kaynağı), H2.
 
 ### ADR-014 — Giriş ve NoR yükleme yalnız NoR Cüzdanı ile · 2026-11-25
-Durum: Yusuf'un kararı (2026-11-24): "YazeSim'e giriş NoR Cüzdanı ile olacak; harcamalar NoR Cüzdanı'ndan kasaya gönderilen NoR'a göre olacak." E-postalı girişin kalkıp kalkmayacağı 2026-11-25'te soruldu; Yusuf "Yalnız NoR Cüzdanı" seçeneğini seçti.
+Durum: Yusuf'un kararı (2026-11-24): "YazeSim'e giriş NoR Cüzdanı ile olacak; harcamalar NoR Cüzdanı'ndan kasaya gönderilen NoR'a göre olacak." E-postalı girişin kalkıp kalkmayacağı 2026-11-25'te soruldu; Yusuf "Yalnız NoR Cüzdanı" seçeneğini seçti. **2026-12-03:** Tek istisna: açık bir dijital ikiz kurulum teklifi olan adresten gelen aktarım önce kurulum ücretine sayılır, fazlası krediye yazılır (ADR-015, plan §2.5).
 Karar:
 - **Giriş yalnız NoR Cüzdanı ile.** Giriş ekranında tek düğme: "NoR Cüzdanı ile giriş". Cüzdan kendi sitesinde küçük bir pencerede açılır; kullanıcı bağlanır ve sunucumuzun ürettiği giriş metnini imzalar (SIWE, EIP-4361; `personal_sign`). Tipli veri imzası (EIP-712) kullanılmaz. Anahtar, şifre ve onaylar cüzdanın penceresinde kalır; YazeSim yalnız adresi ve imzayı görür. Hesap, cüzdan adresiyle tanınır.
 - **E-postayla giriş ve gömülü cüzdan servisi kalkar** (ADR-009'un e-posta maddesi). Dış cüzdan servisine, onun ücretsiz katman sınırına ve saklanacak e-posta adresine gerek kalmaz.
@@ -158,6 +158,25 @@ Gerekçe: Yusuf'un kararı; tek cüzdan ve tek giriş yolu sade ve anlaşılırd
 Alternatifler: NoR Cüzdanı önde, başka cüzdanlar canlıda da açık; NoR Cüzdanı + e-posta (ADR-009 olduğu gibi).
 Sonuç: E-posta doğrulaması kalktığı için hoş geldin kredisinin çok sayıda adresle kötüye kullanılmasına karşı önlem Faz 3 planında yeniden ele alınır (cüzdan imzası, IP ve cihaz hız sınırı, günlük bütçe sigortası).
 Etkilenen: ADR-004 (yükleme cüzdanı), ADR-007 (her aktarım kuralı ve bekletme), ADR-009 (e-posta girişi kalktı), plan §2.1, §3, §4, §5.3, §5.5, §9, §10 (Faz 2 ve 5, §10.1), §12–14.
+
+### ADR-015 — Dijital İkiz: kullanıcının kendi ikizi, kurulum ücreti ve NoR komisyonu · 2026-12-03
+Durum: Habib bey istedi; Yusuf onayladı (2026-12-03): "o öyle istiyor, dediğini yap". Hukuki değerlendirme iş sahibindedir; avukat soru listesine eklenmedi.
+Karar:
+- **Ne:** Kullanıcı ücret ödeyerek kendi **dijital ikizini** kurar: kendi bilgisi, deneyimi ve üslubuyla konuşan, başkalarının katalogda bulup sohbet edebildiği bir rol. Başkaları ikizle konuştukça sahibi NoR komisyonu kazanır ve kazancını kendi cüzdanına çeker.
+- **Katalogda:** ADR-001'deki üç bölüme dördüncü olarak **Dijital İkizler** eklenir. Meslek kategorileri uzmanlarla aynıdır; ikizler yerel aramada da çıkar. İkiz, sahibi olan bir roldür: rol motoru, rol kartı, 2.000 token talimat bütçesi ve katalog kuralları (ADR-001, ADR-011, ADR-012) aynen geçerlidir. Rol sayfasında "… adlı kişinin dijital ikizi, yapay zekâ" ibaresi bulunur; ikiz de sorulursa yapay zekâ olduğunu söyler.
+- **Yalnız kendi ikizi:** Hesap başına bir ikiz. Sahibi kurulumda NoR Cüzdanı ile (`personal_sign`, ADR-014) "Bu ikiz benim; adımı, bilgimi ve üslubumu kullanmasına izin veriyorum" beyanını imzalar. Bu imza ADR-001'deki yazılı izindir ve saklanır. Sahibi ikizini istediği an yayından kaldırabilir. Her ikiz yayından önce yönetici incelemesinden geçer: başkası adına kurulmuş, katalog kurallarına aykırı ya da çok zayıf ikiz geri çevrilir.
+- **Kurulum ücreti:** 10 AVAX değerinde NoR (yönetici panelinden değişir). Sunucu NoR tutarını havuz kurunun ortancasıyla (ADR-006) hesaplar ve 30 dakika geçerli bir ödeme teklifi verir. Kullanıcı bu tutarı NoR Cüzdanı'ndan kasaya gönderir (ADR-007 ve ADR-014'teki yol; açık teklif varken o adresten gelen aktarım krediye değil kurulum ücretine sayılır); ödeme kredi yükleme sınırlarından bağımsızdır. Rol kartını üreten yapay zekâ çağrısı ücrete dahildir. İnceleme reddedilir ve sahibi düzeltmekten vazgeçerse ücret NoR olarak kazanç bakiyesine iade edilir.
+- **Kurulum sihirbazı:** kimlik ve meslek; uzmanlık ve deneyim; sık sorulan en az 10 soruya sahibin kendi cevabı; üslup için örnek yazılar; sınırlar ve asla söylemeyecekleri; başlangıç soruları. Cevaplar sahibin kişisel verisidir ve şifreli saklanır. Sahibin kendi cevapları ikizin test seti olur: ikizin aynı sorulara verdiği yanıtlar sahibin cevaplarıyla karşılaştırılır ve puan inceleme ekranında görünür. Sahibi yayından önce ikiziyle deneme sohbeti yapar; bu sohbet normal rol fiyatıyladır ve komisyon doğurmaz.
+- **Fiyat ve komisyon:** İkiz sohbetinin ücreti = token × model fiyatı × (1 + ikiz payı). İkiz payı varsayılan %50'dir (normal rollerde %25). Sahibe, konuşan kişinin o sohbet için gerçekten ödediği NoR'un **%20**'si yazılır (yönetici panelinden %10–%20 arası). Panel, şirkete kalan payı eksiye düşüren ayarı kaydetmez: (1 + ikiz payı) × (1 − komisyon) ≥ 1 olmalı. Varsayılanlarla örnek: yapay zekâ maliyeti 100 birim → kullanıcı 150 öder → sahibe 30, şirkete 20.
+- **Komisyonun kaynağı, kredi partileri:** Her NoR yüklemesi kendi kilitli kuruyla bir kredi partisidir; hediye krediler NoR karşılığı olmayan partidir. Harcama en eski partiden düşer. Komisyon, düşülen partinin NoR karşılığından hesaplanır. Böylece hediye krediden komisyon doğmaz, şirket kur riski taşımaz ve kasa hiçbir zaman toplanan NoR'dan fazlasını ödemez.
+- **Hileye karşı:** Sahibin kendi sohbetleri ve hediye krediyle yapılan sohbetler komisyon doğurmaz. Sahte hesaplarla gerçek NoR harcamak sahibine zarar ettirir (ödediğinin en çok %20'si döner). Hata, ret ve durdurulduktan sonraki kısım ücretlenmediği için komisyon da doğurmaz (altın kural 9). Komisyon, sohbet ücretiyle aynı veritabanı işleminde ve aynı idempotency anahtarıyla yazılır.
+- **Kazanç defteri:** NoR cinsinden tutulur (en küçük birim; `bigint`, `Decimal(78,0)`) ve yalnız eklenerek yazılır; kullanılabilir ve ayrılmış bakiye ≥ 0. Krediden ayrıdır: kredi yine NoR'a çevrilmez (ADR-007).
+- **Çekim:** Sahibi asgari tutarın (varsayılan 1 AVAX değerinde NoR) üstündeki kazancını hesabın NoR Cüzdanı adresine çekmek ister; tutar ayrılır. Kasa anahtarı hiçbir sunucuda olmadığından ödemeyi Habib bey kasadan gönderir. Yönetim paneli haftalık toplu ödeme listesini (adres, tutar; toplu gönderim için CSV) verir. İzleyici kasadan çıkan transferi görünce talebi "ödendi" yapar ve işlem bağlantısı kullanıcıya görünür. Eşleşmeyen ödemeyi yönetici işlem kimliğiyle eşler (zincirden doğrulanır). Çekim yalnız hesabın NoR Cüzdanı adresine yapılır: hesap bu adresle tanındığı için (ADR-014) başka adres girilmez.
+- **Gizlilik:** İkizle konuşanların mesajları onların kişisel verisidir (altın kural 7). Sahibi mesaj içeriğini görmez; yalnız sohbet ve kişi sayısını, beğeni oranını ve kazancını görür.
+- Kendini geliştirme sistemi (ADR-003) ikizleri değiştirmez. İkizi yalnız sahibi günceller; her yeni sürüm yeniden incelemeden geçer.
+Gerekçe: Habib bey'in isteği. Kurulum ücreti NoR'a kalıcı talep yaratır; kazanç modeli içerik üreten kişileri platforma çeker. Komisyonun ödenen NoR'dan hesaplanması ekonomiyi dengede tutar; ödemenin kasadan insan eliyle gönderilmesi kasayı güvende tutar.
+Alternatifler: kazancı kredi cinsinden tutup çekimde günün kuruyla NoR'a çevirmek (NoR düşerse kasadan toplanandan fazla NoR çıkar); sunucudan otomatik ödeme (sunucuda kasa anahtarı gerekir); ücretsiz kurulum (sahte ikiz ve düşük kalite).
+Etkilenen: ADR-001 (dördüncü bölüm), ADR-006 (kurulum teklifinde aynı kur), ADR-007 (kurulum ödemesi ve kasadan çıkış izleme), ADR-014 (açık kurulum teklifindeki aktarım krediye değil ücrete sayılır; çekim adresi giriş adresidir), ADR-008 (ikiz payı), CLAUDE.md altın kural 14, plan §2, §4, §5, §10.
 
 ---
 
