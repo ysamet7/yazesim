@@ -6,7 +6,7 @@ Tarih: 2026-11-16 · Onaylanınca `docs/plans/yazesim-v1.md` olarak depoya girer
 
 YazeSim; NoRiba'ya bağlı, NoR ile ödenen bir yapay zekâ sohbet ve simülasyon uygulaması (NoRiba ADR-087). Önceki deneme incelendi (`external/inceleme-raporu.md`, git dışı): taşınacak kod yok, ürün baştan yazılır. Yusuf'un 2026-11-16 istekleri: mesleğe göre kategorilere ayrılmış roller (ör. elektrik tesisatı, hukuk, sağlık), edebiyat gibi alanlar, çok üst düzey ve "yapay zekâ yapmış gibi" durmayan görünüm, üst seviye mobil uyum, hız, gereksiz kredi çekmeyen token kullanımı, arka planda kendini geliştiren sistem, iyi kurulmuş NoR ↔ kredi dengesi.
 
-Kararlar `docs/DECISIONS.md`'de: ADR-001 rol kataloğu ve gerçek kişi ilkesi · 002 edebiyat · 003 kendini geliştirme · 004 önce web + PWA · 005 önce Gemini · 006 yüklemede kilitlenen kur · 007 kasaya doğrudan gönderim · 008 fatura şirkette, NoR hazineye · 009 cüzdan + e-posta girişi · 010 tüm hakları saklı · 011 18+ ve katmanlı güvenlik · 012 uzman rolleri kısıtlamasız ve somut, rol kalitesi · 013 geçici aracı yapay zekâ servisi · 014 dijital ikiz (kurulum ücreti, NoR komisyonu, çekim).
+Kararlar `docs/DECISIONS.md`'de: ADR-001 rol kataloğu ve gerçek kişi ilkesi · 002 edebiyat · 003 kendini geliştirme · 004 önce web + PWA · 005 önce Gemini · 006 yüklemede kilitlenen kur · 007 kasaya doğrudan gönderim · 008 fatura şirkette, NoR hazineye · 009 cüzdan + e-posta girişi · 010 tüm hakları saklı · 011 18+ ve katmanlı güvenlik · 012 uzman rolleri kısıtlamasız ve somut, rol kalitesi · 013 geçici aracı yapay zekâ servisi · 015 dijital ikiz (kurulum ücreti, NoR komisyonu, çekim).
 
 **Hedef:** Türkçe yapay zekâ sohbet uygulamaları arasında en iyi kullanım deneyimi; adil, öngörülebilir ve israfsız NoR/kredi ekonomisi; canlıya hazır kalite.
 
@@ -26,7 +26,7 @@ Kararlar `docs/DECISIONS.md`'de: ADR-001 rol kataloğu ve gerçek kişi ilkesi �
 | **Cüzdan ve Kredi** | Bakiye ve yükleme | Bakiye, "NoR yükle" adımları (tutar → bugünkü kurla kredi karşılığı → cüzdandan gönder → zincirde bekleniyor → yüklendi), hareket geçmişi, aylık kullanım özeti, günlük harcama sınırı ayarı |
 | **Giriş** | Sürtünmesiz | E-postayla giriş (arka planda cüzdan) veya cüzdanla imza; 18+ beyanı; aydınlatma metni |
 | **Ayarlar ve Gizlilik** | Kontrol kullanıcıda | Tema, yazı boyutu, kişisel bellek (aç/kapa, gör, sil), iyileştirmeye katkı izni, verimi indir, hesabı sil |
-| **İkizini oluştur** (ADR-014) | Kendi dijital ikizini kurmak | Tanıtım (ne olduğu, nasıl kazanılır, ücretin NoR karşılığı) → ödeme teklifi ve cüzdandan gönderim → izin beyanını imzalama → rehberli sihirbaz → deneme sohbeti → incelemeye gönder; her adım kaydedilir, yarıda bırakılıp dönülebilir |
+| **İkizini oluştur** (ADR-015) | Kendi dijital ikizini kurmak | Tanıtım (ne olduğu, nasıl kazanılır, ücretin NoR karşılığı) → ödeme teklifi ve cüzdandan gönderim → izin beyanını imzalama → rehberli sihirbaz → deneme sohbeti → incelemeye gönder; her adım kaydedilir, yarıda bırakılıp dönülebilir |
 | **İkiz paneli** | Sahibin kontrolü | Durum (incelemede/yayında/kaldırıldı), sohbet ve kişi sayısı, beğeni oranı, kazanç (bugün, bu ay, toplam), çekilebilir bakiye, "Cüzdanıma çek", çekim geçmişi (işlem bağlantısıyla), ikizi düzenle, yayından kaldır; mesaj içerikleri görünmez |
 | **Yönetim** (`/yonetim`) | İşletim | Rol ve sürüm yönetimi, iyileştirme önerileri ve deneyler, şikâyet kuyruğu, ikiz inceleme kuyruğu, haftalık ikiz ödeme listesi (CSV), fiyat/kur/bütçe/ikiz ayarları, maliyet ve kalite panosu, denetim kaydı |
 
@@ -75,9 +75,9 @@ Her rol yazılmadan önce bir rol kartı doldurulur; talimat bu karttan üretili
 - Yayından önce her kategoriden örnek yanıtlar gerçek bir meslek sahibine okutulur (Yusuf ve Habib bey'in çevresinden usta, avukat, hekim).
 - Kendini geliştirme döngüsü (§7) rol kalitesini sürekli ölçer ve iyileştirme önerir.
 
-### 2.5 Dijital İkiz (ADR-014)
+### 2.5 Dijital İkiz (ADR-015)
 
-Kullanıcı 10 AVAX değerinde NoR ödeyerek kendi dijital ikizini kurar; başkaları onunla konuştukça sahibi NoR komisyonu kazanır ve cüzdanına çeker. Kurallar ve gerekçeler ADR-014'te; burada akış:
+Kullanıcı 10 AVAX değerinde NoR ödeyerek kendi dijital ikizini kurar; başkaları onunla konuştukça sahibi NoR komisyonu kazanır ve cüzdanına çeker. Kurallar ve gerekçeler ADR-015'te; burada akış:
 
 1. **Teklif ve ödeme:** "İkizini oluştur" → sunucu, kurulum ücretinin NoR karşılığını havuz kurunun ortancasıyla hesaplar ve 30 dakika geçerli teklif verir → kullanıcı bağlı cüzdanından kasaya tutarı gönderir → izleyici, açık teklifi olan bağlı cüzdandan gelen ve tutarı karşılayan transferi kurulum ödemesi sayar (fazlası normal yükleme gibi krediye). Teklif tutarının altında kalan ya da süresi geçtikten sonra gelen ödeme kurulum için ayrılır ve o anki kurla değerlendirilir; eksik kalan kısım için yeni teklif verilir.
 2. **İzin:** Sahibi "Bu ikiz benim…" beyanını cüzdanıyla imzalar (`Consent`, ADR-001 yazılı izin).
@@ -158,7 +158,7 @@ docs/         DECISIONS.md, plans/, runbooks/, legal/, design/
 2. **Akış:** Yanıt akar; kullanıcı durdurursa üretim kesilir.
 3. **Kapat:** Sağlayıcının `usageMetadata` değeriyle gerçek ücret düşülür, artan geri verilir. Hata, ret, zaman aşımı → tamamı geri.
 4. Her işlem tek veritabanı işleminde ve satır kilidiyle; aynı idempotency anahtarı ikinci kez işlenmez. Gece mutabakatı: defter toplamı = bakiye; sağlayıcı faturası ≈ `AiCall` toplamı (sapma uyarısı).
-5. **Kredi partileri (ADR-014):** Her yükleme kendi kilitli kuruyla bir `CreditLot`, hoş geldin ve diğer hediye krediler NoR karşılığı 0 olan bir partidir. "Kapat" adımındaki gerçek düşüm en eski partiden başlayarak partilere dağıtılır (`LotConsumption`); ayırma partilere dokunmaz. Mutabakat: partilerin kalan toplamı = kullanılabilir + ayrılmış bakiye.
+5. **Kredi partileri (ADR-015):** Her yükleme kendi kilitli kuruyla bir `CreditLot`, hoş geldin ve diğer hediye krediler NoR karşılığı 0 olan bir partidir. "Kapat" adımındaki gerçek düşüm en eski partiden başlayarak partilere dağıtılır (`LotConsumption`); ayırma partilere dokunmaz. Mutabakat: partilerin kalan toplamı = kullanılabilir + ayrılmış bakiye.
 
 ### 5.3 NoR yükleme (ADR-007)
 - Kasa adresi Habib bey'in kontrolündeki bir cüzdan; **sunucuda özel anahtar yok**, sunucu yalnız izler.
@@ -177,7 +177,7 @@ docs/         DECISIONS.md, plans/, runbooks/, legal/, design/
 - Kullanıcı günlük harcama sınırı (varsayılan 2.000 kredi, kullanıcı düşürebilir), dakikalık mesaj sınırı.
 - Uygulama geneli günlük bütçe sigortası (test döneminde 10 $/gün): aşılırsa hoş geldin kredileri durur, yönetici uyarılır; ücretli krediler çalışmaya devam eder. Serviste aylık harcama sınırı ayrıca açılır.
 
-### 5.6 İkiz komisyonu ve kazanç (ADR-014)
+### 5.6 İkiz komisyonu ve kazanç (ADR-015)
 - **Fiyat:** İkiz sohbeti = token × `ModelPrice` × (1 + ikiz payı); ikiz payı varsayılan %50. Komisyon oranı varsayılan %20 (panelde %10–%20). Panel (1 + ikiz payı) × (1 − komisyon) < 1 olan ayarı kaydetmez.
 - **Hesap:** "Kapat" adımında düşülen milikredi partilere dağıtılır; her parti için komisyon = ⌊komisyon (baz puan) × düşülen milikredi × partinin NoR karşılığı ÷ (partinin milikredisi × 10.000)⌋, NoR'un en küçük biriminde `bigint`. Aşağı yuvarlama kasanın lehinedir. Sahibin kendi sohbeti, hediye partisi (NoR karşılığı 0), hata, ret ve iade edilen tutar komisyon doğurmaz.
 - **Yazım:** Komisyon kaydı, kredi düşümüyle aynı veritabanı işleminde; idempotency anahtarı `AiCall` kimliğinden türetilir, ikinci kez yazılmaz.
@@ -247,7 +247,7 @@ Her faz: dal → küçük commit'ler → testler, tip, lint → bağımsız ince
 | **5 — NoR yükleme** | İzleyici (Anvil, Fuji), kur örnekleyici ve bant, yükleme ekranı, sahipsiz yükleme ve sonradan bağlama, yönetici kur ayarları | Anvil'de gönderilen sahte NoR krediye dönüşüyor; aynı olay iki kez yazılmıyor; bant ve sınır testleri |
 | **6 — Yönetim ve güvenlik** | Rol/sürüm yönetimi, şikâyet kuyruğu, rol kapatma anahtarı, maliyet ve kalite panosu, denetim kaydı, KVKK akışları (indir, sil) | Yetki testleri; silinen hesabın içeriği okunamıyor |
 | **7 — Kendini geliştirme** | Sinyaller, test setleri ve koşucu, öneri işi, deneyler, otomatik geri alma, kişisel bellek | Kötüleşen deney kendiliğinden geri alınıyor (testle); onaysız talimat değişmiyor |
-| **8 — Dijital İkiz** (ADR-014) | Kurulum teklifi ve ödeme eşleştirme, izin imzası, sihirbaz, rol kartı üretimi ve test seti, deneme sohbeti, yönetici inceleme kuyruğu, Keşfet'te "Dijital İkizler", ikiz payı ve komisyon, kazanç defteri, ikiz paneli, çekim talebi, haftalık ödeme listesi, kasadan çıkan transferi eşleme, mutabakat; ekranlar Faz 1'de seçilen tasarım diliyle | Anvil'de uçtan uca: ödeme → kurulum → yayın → başka hesap konuşur → komisyon yazılır → çekim talebi → kasadan gönderim → "ödendi". Hediye krediden, sahibin kendi sohbetinden ve iade edilen çağrıdan komisyon doğmaz; aynı çağrıya iki kez komisyon yazılmaz; eşzamanlı çekimlerde kazanç bakiyesi eksiye düşmez (özellik tabanlı test); panel şirket payını eksiye düşüren ayarı reddeder |
+| **8 — Dijital İkiz** (ADR-015) | Kurulum teklifi ve ödeme eşleştirme, izin imzası, sihirbaz, rol kartı üretimi ve test seti, deneme sohbeti, yönetici inceleme kuyruğu, Keşfet'te "Dijital İkizler", ikiz payı ve komisyon, kazanç defteri, ikiz paneli, çekim talebi, haftalık ödeme listesi, kasadan çıkan transferi eşleme, mutabakat; ekranlar Faz 1'de seçilen tasarım diliyle | Anvil'de uçtan uca: ödeme → kurulum → yayın → başka hesap konuşur → komisyon yazılır → çekim talebi → kasadan gönderim → "ödendi". Hediye krediden, sahibin kendi sohbetinden ve iade edilen çağrıdan komisyon doğmaz; aynı çağrıya iki kez komisyon yazılmaz; eşzamanlı çekimlerde kazanç bakiyesi eksiye düşmez (özellik tabanlı test); panel şirket payını eksiye düşüren ayarı reddeder |
 | **9 — Katalog ve cila** | Rol sayısı ~50'ye, edebiyat modları, simülasyon puan karnesi, PWA (kurulum, bildirim), performans ve erişilebilirlik turu, hukuk metinleri | Lighthouse mobil hedefleri CI'da; axe temiz; tüm ekranlar iki tur eleştiriden geçmiş |
 | **10 — Canlıya hazırlık** | Staging (Fuji), yük testi, bağımsız güvenlik incelemesi, hukukçu cevapları, ana ağ izleyicisini açma kontrol listesi (açık onayla) | Kontrol listesi tamam; Habib bey ve Yusuf onayı |
 | **Sonra** | Mağaza uygulamaları (Expo; yükleme NoRiba cüzdanından, ADR-004), 13–17 yaş (ADR-011), ek sağlayıcı | Ayrı plan |

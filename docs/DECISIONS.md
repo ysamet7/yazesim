@@ -71,7 +71,7 @@ Karar:
 - Kullanıcı cüzdanından YazeSim kasa adresine NoR gönderir (tek işlem). Gönderen cüzdan imzayla hesaba bağlı olduğu için zincir izleyici yüklemeyi otomatik tanır ve yeterli onaydan sonra krediyi yazar. Yeni akıllı kontrat yazılmaz.
 - Hesaba bağlı olmayan bir cüzdandan gelen yükleme bekletilir; kullanıcı o cüzdanı imzayla hesabına bağlayınca kredisi yazılır.
 - NoRiba'nın cüzdanından da aynı yolla yüklenir (ADR-004).
-- Kredi NoR'a geri çevrilmez (iade yok); tüketici mevzuatına uygunluğu hukukçuya sorulur. (ADR-014: dijital ikiz kazancı krediden ayrı bir NoR bakiyesidir ve sahibinin cüzdanına çekilir; kredinin kendisi yine NoR'a çevrilmez.)
+- Kredi NoR'a geri çevrilmez (iade yok); tüketici mevzuatına uygunluğu hukukçuya sorulur. (ADR-015: dijital ikiz kazancı krediden ayrı bir NoR bakiyesidir ve sahibinin cüzdanına çekilir; kredinin kendisi yine NoR'a çevrilmez.)
 - Geliştirmede yerel zincirde (Anvil) sahte NoR, staging'de Fuji'deki test NoR kullanılır; ana ağ kasa adresi ve izleyici ancak açık onayla açılır (CLAUDE.md altın kural 5).
 Gerekçe: NoR'da `permit` olmadığından kontratla yatırma iki işlem ister; doğrudan gönderim tek işlem, kontrat denetimi gerekmez; iade olmaması emanetçi sayılma riskini azaltır.
 Alternatifler: yatırma kontratı (iki işlem, denetim, emanet riski); her mesajda zincir işlemi (yavaş ve ücretli).
@@ -140,7 +140,7 @@ Gerekçe: Yusuf'un elindeki anahtar; geliştirmeye beklemeden başlamak.
 Alternatifler: doğrudan Google Gemini anahtarı (daha hızlı olması beklenir, ölçülmedi); servis sağlayıcısına gecikmeyi sormak.
 Etkilenen: ADR-005 (ilk uyarlayıcı ve anahtar kaynağı), H2.
 
-### ADR-014 — Dijital İkiz: kullanıcının kendi ikizi, kurulum ücreti ve NoR komisyonu · 2026-12-03
+### ADR-015 — Dijital İkiz: kullanıcının kendi ikizi, kurulum ücreti ve NoR komisyonu · 2026-12-03
 Durum: Habib bey istedi; Yusuf onayladı (2026-12-03): "o öyle istiyor, dediğini yap". Hukuki değerlendirme iş sahibindedir; avukat soru listesine eklenmedi.
 Karar:
 - **Ne:** Kullanıcı ücret ödeyerek kendi **dijital ikizini** kurar: kendi bilgisi, deneyimi ve üslubuyla konuşan, başkalarının katalogda bulup sohbet edebildiği bir rol. Başkaları ikizle konuştukça sahibi NoR komisyonu kazanır ve kazancını kendi cüzdanına çeker.
