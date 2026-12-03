@@ -28,13 +28,13 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "husky": "9.1.7",
-    "lint-staged": "17.6.0",
+    "lint-staged": "17.6.3",
     "prettier": "catalog:",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "turbo": "2.11.11",
+    "turbo": "2.11.13",
     "typescript": "catalog:"
   }
 }
